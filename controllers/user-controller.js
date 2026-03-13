@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs'
 import { User } from '../model/user-model.js';
 import { generateToken ,generateRefreshToken} from '../utils/generateTokens.js';
+import jwt from 'jsonwebtoken'
 
 export const register = async(req,res)=>{
     try {
@@ -126,7 +127,7 @@ export const refreshToken=async(req, res)=>{
         res.json({
             token:newToken
         })
-    }catch{
+    }catch(error){
         return res.status(500).json({
             success:false,
             message:"Internal server error",
